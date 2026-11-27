@@ -30,6 +30,8 @@ MAX_REDIRECCIONES = 5
 TIPOS_TEXTO = ("text/html", "application/xhtml+xml", "text/plain")
 _OCULTO = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden|font-size\s*:\s*0(?![.\d])|opacity\s*:\s*0(?![.\d])",
                      re.I)
+# Clases de Tailwind, Bootstrap y WordPress que ocultan el texto (también sirven para esconder instrucciones)
+_CLASES_OCULTAS = {"hidden", "d-none", "invisible", "hide", "sr-only", "visually-hidden", "screen-reader-text"}
 
 Resolvedor = Callable[[str], list[str]]
 _BLOQUES = ["h1", "h2", "h3", "h4", "p", "li", "td", "th", "dt", "dd", "pre", "blockquote", "figcaption", "caption",
@@ -183,6 +185,11 @@ def _decodificar_respuesta(datos: bytes, content_type: str) -> str:
 def _es_oculto(etiqueta) -> bool:
     attrs = etiqueta.attrs or {}
     if "hidden" in attrs or str(attrs.get("aria-hidden", "")).lower() == "true":
+        return True
+    clases = attrs.get("class") or []
+    if isinstance(clases, str):
+        clases = clases.split()
+    if _CLASES_OCULTAS & {c.lower() for c in clases}:
         return True
     if etiqueta.name == "input" and str(attrs.get("type", "")).lower() == "hidden":
         return True

@@ -29,15 +29,14 @@ def raiz(palabra: str) -> str:
     """
     if len(palabra) <= 4 or palabra.isdigit():
         return palabra
-    for sufijo in ("ciones", "siones", "mente", "ces", "es", "s"):
+    for sufijo, reemplazo in (("ciones", "cion"), ("siones", "sion"), ("mente", ""), ("ces", "z")):
         if palabra.endswith(sufijo) and len(palabra) - len(sufijo) >= 4:
-            if sufijo == "ciones":
-                return palabra[:-6] + "cion"
-            if sufijo == "siones":
-                return palabra[:-6] + "sion"
-            if sufijo == "ces":
-                return palabra[:-3] + "z"
-            return palabra[: -len(sufijo)]
+            return palabra[: -len(sufijo)] + reemplazo
+    if palabra.endswith("s") and len(palabra) > 4:
+        palabra = palabra[:-1]
+    # "muebles" y "mueble" tienen que dar lo mismo, igual que "colores" y "color": se saca la "e" final
+    if palabra.endswith("e") and len(palabra) > 4:
+        palabra = palabra[:-1]
     return palabra
 
 

@@ -81,7 +81,9 @@ def validar_respuesta(texto: str, citados: list[str]) -> Validacion:
     urls_fuente = {_normal_url(u) for u in _URL.findall(fuente)}
     for u in _URL.findall(texto):
         nu = _normal_url(u)
-        if not any(nu == f or f.startswith(nu) for f in urls_fuente):
+        # Vale el mismo enlace o uno "más corto" del mismo sitio (sitio.com si la fuente dice sitio.com/envios),
+        # cortando en "/", "?" o "#": sitio.com NO vale si la fuente dice sitio.com.ar (es otro dominio).
+        if not any(nu == f or (f.startswith(nu) and f[len(nu)] in "/?#") for f in urls_fuente):
             return Validacion(False, f"enlace que no está en las fuentes: {u}")
     emails_fuente = {e.lower() for e in _EMAIL.findall(fuente)}
     for e in _EMAIL.findall(texto):

@@ -74,7 +74,7 @@ def leer_mensajes(aviso: dict) -> list[Entrante]:
 class ClienteWhatsApp:
     """Envía mensajes por la Cloud API. Se le puede pasar un httpx.Client falso para las pruebas."""
 
-    def __init__(self, token: str, phone_number_id: str, api_version: str = "v21.0",
+    def __init__(self, token: str, phone_number_id: str, api_version: str = "v25.0",
                  http: httpx.Client | None = None):
         self.url = f"https://graph.facebook.com/{api_version}/{phone_number_id}/messages"
         self.http = http or httpx.Client(timeout=15)

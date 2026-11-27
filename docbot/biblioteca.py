@@ -107,9 +107,12 @@ class Biblioteca:
 
     def actualizar_respuestas(self, ahora: datetime) -> None:
         filas = self.almacen.respuestas_del_dueno()
-        # Una sección por pregunta: cada respuesta queda en su propio fragmento
-        bloques = [Bloque(f"Pregunta: {f['pregunta']}\nRespuesta: {f['respuesta']}", None, f["pregunta"][:200])
-                   for f in filas]
+        # Una sección por pregunta: cada respuesta queda en su propio fragmento. La respuesta la escribe el dueño,
+        # pero la pregunta la escribió un visitante: si parece una inyección de prompt, no se copia.
+        bloques = []
+        for f in filas:
+            pregunta = f["pregunta"] if not motivo_sospecha(f["pregunta"]) else "(pregunta de un visitante)"
+            bloques.append(Bloque(f"Pregunta: {pregunta}\nRespuesta: {f['respuesta']}", None, pregunta[:200]))
         if bloques:
             # Lo escribe el dueño desde el panel con clave: es confiable, no se marca como sospechoso
             self._guardar(NOMBRE_RESPUESTAS, "respuestas", "respuestas", None, bloques, ahora, confiable=True)

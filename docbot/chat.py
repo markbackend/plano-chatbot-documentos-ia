@@ -176,7 +176,10 @@ class Asistente:
         texto, etiquetas = extraer_citas(salida.texto)
         citados = [por_etiqueta[e] for e in etiquetas if e in por_etiqueta]
         if len(citados) != len(etiquetas):
-            log.warning("La IA citó fragmentos que no existen: %s", etiquetas)
+            # Citar algo que no se le dio es señal de que inventó (o de que un documento la manipuló)
+            log.warning("Respuesta descartada (cita fragmentos que no existen: %s): %r", etiquetas, salida.texto[:200])
+            return Respuesta(self._msg("no_se"), False, tokens=salida.tokens,
+                             motivo="respuesta descartada: cita fragmentos que no existen")
         validacion = validar_respuesta(texto, [r.fragmento["texto"] for r in citados])
         if not validacion.ok or not texto:
             log.warning("Respuesta descartada (%s): %r", validacion.motivo or "vacía", salida.texto[:200])

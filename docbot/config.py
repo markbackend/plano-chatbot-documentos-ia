@@ -41,7 +41,7 @@ class Config:
     anthropic_version: str = "2023-06-01"
     anthropic_citas_nativas: bool = False
     openai_api_key: str = ""
-    openai_modelo: str = "gpt-4.1-mini"
+    openai_modelo: str = "gpt-6-luna"
     openai_url: str = "https://api.openai.com"
     max_tokens_respuesta: int = 400
     tope_tokens_dia: int = 300_000
@@ -79,7 +79,7 @@ class Config:
     whatsapp_phone_number_id: str = ""
     whatsapp_verify_token: str = ""
     whatsapp_app_secret: str = ""
-    whatsapp_api_version: str = "v21.0"
+    whatsapp_api_version: str = "v25.0"
 
     @property
     def whatsapp_activo(self) -> bool:
@@ -97,7 +97,7 @@ def cargar(archivo_env: str | None = ".env") -> Config:
         anthropic_version=os.getenv("ANTHROPIC_VERSION", "2023-06-01").strip(),
         anthropic_citas_nativas=_bool("ANTHROPIC_CITAS_NATIVAS"),
         openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),
-        openai_modelo=os.getenv("OPENAI_MODELO", "gpt-4.1-mini").strip(),
+        openai_modelo=os.getenv("OPENAI_MODELO", "gpt-6-luna").strip(),
         openai_url=os.getenv("OPENAI_URL", "https://api.openai.com").strip(),
         max_tokens_respuesta=_entero("MAX_TOKENS_RESPUESTA", 400),
         tope_tokens_dia=_entero("TOPE_TOKENS_DIA", 300_000),
@@ -124,7 +124,7 @@ def cargar(archivo_env: str | None = ".env") -> Config:
         whatsapp_phone_number_id=os.getenv("WHATSAPP_PHONE_NUMBER_ID", "").strip(),
         whatsapp_verify_token=os.getenv("WHATSAPP_VERIFY_TOKEN", "").strip(),
         whatsapp_app_secret=os.getenv("WHATSAPP_APP_SECRET", "").strip(),
-        whatsapp_api_version=os.getenv("WHATSAPP_API_VERSION", "v21.0").strip(),
+        whatsapp_api_version=os.getenv("WHATSAPP_API_VERSION", "v25.0").strip(),
     )
     validar(c)
     return c

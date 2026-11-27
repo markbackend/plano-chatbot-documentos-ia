@@ -169,7 +169,7 @@ class ProveedorOpenAI:
 
     nombre = "openai"
 
-    def __init__(self, api_key: str, modelo: str = "gpt-4.1-mini", url: str = "https://api.openai.com",
+    def __init__(self, api_key: str, modelo: str = "gpt-6-luna", url: str = "https://api.openai.com",
                  http: httpx.Client | None = None, timeout: float = 25):
         if not api_key:
             raise ErrorIA("Falta OPENAI_API_KEY")

@@ -116,3 +116,20 @@ digo en el README.
 Reutilizado del plano-chatbot-ia-whatsapp (allí está la investigación de la Cloud API): firma
 `X-Hub-Signature-256` con HMAC-SHA256 del cuerpo crudo y el secreto de la app, 200 rápido y procesar en segundo
 plano, dedupe por id de mensaje, texto de hasta 4096 caracteres. No lo volví a probar con Meta real.
+
+## 8. Revisión (2026-11-27): documentación vuelta a verificar
+
+- Anthropic: Messages API, `search_result` (estable, sin encabezado beta, citas "todo o nada" en un pedido,
+  `search_result_index` empieza en 0), errores reintentables (408/409/429/5xx/529, `retry-after`,
+  `x-should-retry`), modelos `claude-haiku-5-5` (desde USD 0,10 / 0,50) y `claude-sonnet-5-5` (USD 2 / 10):
+  coincide. Existe la versión `2026-10-21` de la API (quita `temperature`/`top_p`/`top_k` y rechaza `citations`
+  en mensajes del usuario). `2023-06-01` sigue andando y es la que usa el plano.
+  https://platform.claude.com/docs/en/api/versioning
+- OpenAI: `max_completion_tokens` y embeddings (2048 textos, 8192 tokens por texto, 300.000 por pedido, 1536
+  dimensiones, vectores normalizados) coinciden. **`gpt-4.1-mini` está deprecado: se apaga el 14/01/2027.** La
+  página indica como reemplazo `gpt-6-luna`, que pasa a ser el valor por defecto.
+  https://developers.openai.com/api/docs/deprecations
+- Meta: firma `X-Hub-Signature-256`, verificación `hub.*` y cuerpo del mensaje de texto coinciden. **Graph API
+  v21.0 vence el 21/01/2027.** Pasado a `v25.0` (disponible hasta 07/2028). La más nueva es v27.0.
+  https://developers.facebook.com/docs/graph-api/changelog
+  Ojo: el plano-chatbot-ia-whatsapp también usa v21.0 y hay que actualizarlo allá.

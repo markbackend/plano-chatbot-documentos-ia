@@ -1,7 +1,7 @@
 """Parte los bloques de un documento en fragmentos de tamaño parecido, con solapamiento.
 
 Reglas:
-- Un fragmento no mezcla secciones distintas (así la cita "sección Envíos" es correcta).
+- Un fragmento no mezcla secciones ni páginas distintas (así la cita "sección Envíos" o "pág. 2" es correcta).
 - Se corta en párrafos; si un párrafo es más largo que el tamaño, en oraciones; y si una oración es enorme,
   en palabras. Nunca se corta una palabra por la mitad.
 - Cada fragmento nuevo empieza repitiendo el final del anterior (SOLAPAMIENTO caracteres, en palabras enteras),
@@ -59,15 +59,15 @@ def _cola(texto: str, solapamiento: int) -> str:
 
 def fragmentar(bloques: list[Bloque], tamano: int = 900, solapamiento: int = 150) -> list[Fragmento]:
     fragmentos: list[Fragmento] = []
-    # Agrupa bloques seguidos de la misma sección
-    grupos: list[tuple[str | None, list[Bloque]]] = []
+    # Agrupa bloques seguidos de la misma sección y la misma página (así la cita "pág. 2" es correcta)
+    grupos: list[tuple[tuple[str | None, int | None], list[Bloque]]] = []
     for b in bloques:
-        if grupos and grupos[-1][0] == b.seccion:
+        if grupos and grupos[-1][0] == (b.seccion, b.pagina):
             grupos[-1][1].append(b)
         else:
-            grupos.append((b.seccion, [b]))
+            grupos.append(((b.seccion, b.pagina), [b]))
 
-    for seccion, grupo in grupos:
+    for (seccion, _pagina), grupo in grupos:
         # (texto, página, sigue_el_mismo_párrafo) de cada pieza que entra en un fragmento
         piezas: list[tuple[str, int | None, bool]] = []
         for b in grupo:
