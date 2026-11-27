@@ -1,0 +1,29 @@
+{
+  "nombre": "Chatbot que responde con los documentos del cliente (IA con fuentes)",
+  "sirve_para": [
+    "Chatbot con IA 'entrenado' con los PDF, Word, textos y la web del negocio, que cita la fuente de cada respuesta",
+    "Asistente de preguntas frecuentes para una web (widget de una línea) o por API",
+    "Responder por WhatsApp con la documentación del negocio (Cloud API de Meta)",
+    "Panel para que el dueño cargue documentos y complete las preguntas que el bot no supo responder",
+    "Base de conocimiento interna (manuales, procedimientos) consultable en lenguaje natural"
+  ],
+  "palabras_clave_workana": [
+    "chatbot con ia",
+    "entrenar chatbot con mis documentos",
+    "chatbot pdf",
+    "rag",
+    "chatgpt con documentos",
+    "claude",
+    "asistente virtual web",
+    "widget de chat",
+    "preguntas frecuentes",
+    "base de conocimiento",
+    "chatbot whatsapp",
+    "fastapi",
+    "python"
+  ],
+  "lenguaje": "Python 3.12 + FastAPI + SQLite",
+  "pruebas": "136 pasan, 0 fallan",
+  "horas_adaptar": "4-8",
+  "precio_sugerido_usd": "250-600"
+}

@@ -1,0 +1,12 @@
+{
+  "estado": "listo",
+  "pruebas": "136 pasan, 0 fallan",
+  "resumen": "Chatbot en Python + FastAPI + SQLite que responde solo con los documentos del negocio (PDF, Word, TXT/Markdown y páginas web) y cita la fuente. Fragmentos con solapamiento, buscador BM25 local y embeddings opcionales (interfaz Embebedor, OpenAI o falso) con fusión RRF. IA Claude u OpenAI (o falsa para pruebas), validación de citas, enlaces y teléfonos, y 'no sé' cuando no está. Defensa en capas contra inyección de prompt (texto oculto, fragmentos en revisión, validación de salida). Widget embebible de una línea, API, webhook de WhatsApp con firma HMAC, panel /admin con documentos, preguntas sin respuesta que el dueño completa y uso de tokens. Probado en instalación limpia y con el servidor real.",
+  "pendiente": [
+    "No se probó contra la API real de Anthropic, OpenAI ni Meta (no hay claves): solo con transportes falsos que imitan sus formatos. Las citas nativas de Claude (ANTHROPIC_CITAS_NATIVAS=1) tampoco.",
+    "La lectura de webs se probó con sitios simulados; sitios que arman el contenido con JavaScript no se leen.",
+    "PDF escaneados (imagen) se rechazan con aviso: OCR es un extra.",
+    "SSRF: queda la ventana de DNS rebinding entre validar la IP y descargar; con WEB_DOMINIOS_PERMITIDOS se cierra.",
+    "Un solo proceso: el índice BM25 vive en memoria (alcanza para cientos de documentos)."
+  ]
+}

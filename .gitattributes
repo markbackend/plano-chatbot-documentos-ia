@@ -1,0 +1,3 @@
+# Los documentos de ejemplo son binarios: git no tiene que tocarles los finales de línea
+*.pdf binary
+*.docx binary

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba del widget</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 16px; color: #222; line-height: 1.5; }
+  code { background: #f2f2f2; padding: 2px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>Página de prueba</h1>
+<p>Así se ve el chat dentro de la web de un cliente. Tocá el botón de abajo a la derecha y preguntá algo que esté
+en los documentos cargados (por ejemplo, "¿hacen envíos al interior?") y algo que no esté.</p>
+<p>Para ponerlo en otra web, se agrega esta línea antes de <code>&lt;/body&gt;</code> y su dominio va en
+<code>ORIGENES_PERMITIDOS</code>:</p>
+<p><code>&lt;script src="https://SU-SERVIDOR/widget.js" data-titulo="Consultas" defer&gt;&lt;/script&gt;</code></p>
+<script src="/widget.js" data-titulo="Consultas" defer></script>
+</body>
+</html>
