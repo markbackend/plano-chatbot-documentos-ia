@@ -28,6 +28,7 @@ from .chat import Asistente, LimiteExcedido
 from .ia import ErrorIA, Proveedor, crear_proveedor
 from .web import LectorWeb
 from .whatsapp import ClienteConsola, ClienteWhatsApp, Entrante, Salida, firma_valida, leer_mensajes
+from .estilo import ESTILO_BASE
 
 log = logging.getLogger("docbot.app")
 ESTATICO = Path(__file__).parent / "estatico"
@@ -444,7 +445,7 @@ table{{border-collapse:collapse;width:100%;margin:8px 0 20px}}td,th{{border-bott
 text-align:left;vertical-align:top}}textarea{{width:100%;box-sizing:border-box}}form{{margin:4px 0}}
 button{{padding:4px 10px;cursor:pointer}}button.sec{{background:#f3f3f3}}small{{color:#666}}
 pre{{white-space:pre-wrap;background:#fff6e5;padding:6px}}.aviso{{background:#eef6ff;padding:8px 12px;
-border-left:4px solid #1f6feb}}</style></head><body><h1>{html.escape(titulo)}</h1>{cuerpo}</body></html>"""
+border-left:4px solid #1f6feb}}{ESTILO_BASE}</style></head><body><h1>{html.escape(titulo)}</h1>{cuerpo}</body></html>"""
 
 
 def crear_app_por_defecto() -> FastAPI:
